@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --use-npm --eslint --turbopack --skip-install --yes)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/poster)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/dm-responder)",
+      "Bash(curl -s http://localhost:3000/dm-responder)",
+      "Bash(npm uninstall *)",
+      "Bash(curl -s -o /dev/null -w \"Port 3000: HTTP %{http_code}\\\\n\" --max-time 2 http://localhost:3000/)",
+      "PowerShell($pid_to_kill = \\(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($pid_to_kill\\) { Stop-Process -Id $pid_to_kill -Force; Write-Output \"Killed PID $pid_to_kill\" } else { Write-Output \"Port 3000 already free\" })",
+      "Bash(npx tsx *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/)",
+      "Bash(echo \"/             $\\(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/\\)\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/poster)",
+      "Bash(echo \"/poster       $\\(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/poster\\)\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/dm-responder)",
+      "Bash(curl -s -o /dev/null -w \"User's dev server at port 3000: HTTP %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(echo \"/dm-responder $\\(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/dm-responder\\)\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/settings)",
+      "Bash(echo \"/settings     $\\(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/settings\\)\")",
+      "Bash(curl -s http://localhost:3000/settings)",
+      "Bash(curl -s http://localhost:3000/poster)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/api/auth/instagram/start)",
+      "Bash(echo \"/api/auth/instagram/start    $\\(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:3000/api/auth/instagram/start\\)\")",
+      "Bash(curl -s -o /dev/null -w \"GET wrong token: HTTP %{http_code}\\\\n\" \"http://localhost:3000/api/webhooks/instagram?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=test\")",
+      "PowerShell($pid_to_kill = \\(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($pid_to_kill\\) { Stop-Process -Id $pid_to_kill -Force; Write-Output \"Killed orphan PID $pid_to_kill\" } else { Write-Output \"Port 3000 free\" })",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" \"http://localhost:3000/api/webhooks/instagram?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=test\")",
+      "Bash(curl -s -o /dev/null -w \"Port 3000 currently: HTTP %{http_code}\\\\n\" --max-time 2 http://localhost:3000/)",
+      "Bash(gh --version)",
+      "Bash(git config *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

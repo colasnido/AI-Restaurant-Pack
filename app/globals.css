@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ============================================================================
+   Demo page animations — looping mockup of DM auto-reply + post drafting flow.
+   Each "bubble" has its own keyframe so they all reset together at cycle end.
+   12s cycle for the chat. 10s cycle for the poster.
+   ============================================================================ */
+
+@keyframes demo-chat-1 { 0%,4%   { opacity:0; transform:translateY(8px) } 9%,100% { opacity:1; transform:translateY(0) } }
+@keyframes demo-chat-2 { 0%,16%  { opacity:0; transform:translateY(8px) } 21%,100%{ opacity:1; transform:translateY(0) } }
+@keyframes demo-chat-3 { 0%,28%  { opacity:0; transform:translateY(8px) } 33%,100%{ opacity:1; transform:translateY(0) } }
+@keyframes demo-chat-4 { 0%,42%  { opacity:0; transform:translateY(8px) } 47%,100%{ opacity:1; transform:translateY(0) } }
+@keyframes demo-chat-5 { 0%,58%  { opacity:0; transform:translateY(8px) } 63%,100%{ opacity:1; transform:translateY(0) } }
+@keyframes demo-chat-6 { 0%,72%  { opacity:0; transform:translateY(8px) } 77%,100%{ opacity:1; transform:translateY(0) } }
+
+.demo-chat-1 { opacity:0; animation: demo-chat-1 14s infinite ease-out; }
+.demo-chat-2 { opacity:0; animation: demo-chat-2 14s infinite ease-out; }
+.demo-chat-3 { opacity:0; animation: demo-chat-3 14s infinite ease-out; }
+.demo-chat-4 { opacity:0; animation: demo-chat-4 14s infinite ease-out; }
+.demo-chat-5 { opacity:0; animation: demo-chat-5 14s infinite ease-out; }
+.demo-chat-6 { opacity:0; animation: demo-chat-6 14s infinite ease-out; }
+
+@keyframes demo-post-1 { 0%,10% { opacity:0; transform:translateY(8px) } 15%,100% { opacity:1; transform:translateY(0) } }
+@keyframes demo-post-2 { 0%,30% { opacity:0; transform:translateY(8px) } 35%,100% { opacity:1; transform:translateY(0) } }
+@keyframes demo-post-3 { 0%,55% { opacity:0; transform:translateY(8px) } 60%,100% { opacity:1; transform:translateY(0) } }
+@keyframes demo-post-4 { 0%,80% { opacity:0; transform:scale(.95)     } 85%,100% { opacity:1; transform:scale(1)     } }
+
+.demo-post-1 { opacity:0; animation: demo-post-1 12s infinite ease-out; }
+.demo-post-2 { opacity:0; animation: demo-post-2 12s infinite ease-out; }
+.demo-post-3 { opacity:0; animation: demo-post-3 12s infinite ease-out; }
+.demo-post-4 { opacity:0; animation: demo-post-4 12s infinite ease-out; }
+
+@keyframes demo-typing-dot {
+  0%, 60%, 100% { transform: translateY(0);   opacity: 0.35; }
+  30%           { transform: translateY(-3px); opacity: 1;    }
+}
+.demo-typing-dot          { animation: demo-typing-dot 1.2s infinite; }
+.demo-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.demo-typing-dot:nth-child(3) { animation-delay: 0.3s;  }
+
+@keyframes demo-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(16, 185, 129, 0.4); }
+  50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);   }
+}
+.demo-pulse { animation: demo-pulse 2s infinite; }
